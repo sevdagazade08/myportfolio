@@ -707,3 +707,52 @@ html[data-theme="dark"] .cat-guide-bubble::after { border-color: var(--rose); ba
   0%, 100% { transform: rotate(-4deg); }
   50% { transform: rotate(8deg); }
 }
+
+.lace-surface { position: relative; isolation: isolate; }
+.lace-surface::before {
+  position: absolute; z-index: 0; inset: 0; pointer-events: none; content: "";
+  background-image: url("lace-pattern.svg");
+  background-position: right -34px top -34px;
+  background-repeat: no-repeat;
+  background-size: 176px 176px;
+  opacity: .12;
+}
+.page-intro > :not(.page-intro-number),
+.interest-inner,
+.about-next-inner,
+.site-footer { position: relative; z-index: 1; }
+.interest-section.lace-surface::before {
+  background-image: url("lace-pattern.svg"), url("lace-pattern.svg");
+  background-position: right -34px top -34px, left -34px bottom -34px;
+  opacity: .1;
+}
+.project-visual.lace-surface::before { z-index: 0; opacity: .14; }
+html[data-theme="dark"] .lace-surface::before { filter: brightness(1.35); opacity: .11; }
+html[data-theme="dark"] .interest-section.lace-surface::before { opacity: .1; }
+.contact-note { position: relative; isolation: isolate; }
+.contact-note > .eyebrow, .contact-note-row { position: relative; z-index: 1; }
+.disco-ornament {
+  position: absolute; z-index: 0; top: 18px; right: 13%; width: 48px; height: auto;
+  color: var(--burgundy); opacity: .72; pointer-events: none;
+  transform-origin: 50% 0; animation: disco-sway 7s ease-in-out infinite;
+}
+.disco-ornament svg { display: block; width: 100%; height: auto; overflow: visible; }
+.disco-string, .disco-grid { fill: none; stroke: currentColor; stroke-width: 1; }
+.disco-sphere { fill: var(--cream); stroke: currentColor; stroke-width: 1.2; }
+.disco-grid { opacity: .48; stroke-width: .7; }
+.disco-glint { fill: var(--rose); opacity: .5; animation: disco-shimmer 3.4s ease-in-out infinite; }
+html[data-theme="dark"] .disco-ornament { color: var(--rose); }
+@keyframes disco-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes disco-shimmer {
+  0%, 100% { opacity: .3; }
+  50% { opacity: .85; }
+}
+@media (max-width: 680px) {
+  .lace-surface::before { background-size: 132px 132px; opacity: .09; }
+  .interest-section.lace-surface::before { opacity: .08; }
+  .project-visual.lace-surface::before { opacity: .1; }
+  .disco-ornament { top: 14px; right: 8%; width: 42px; }
+}
