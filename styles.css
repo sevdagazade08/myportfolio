@@ -106,8 +106,8 @@ h1 em, h2 em { color: var(--burgundy); font-weight: 400; }
 }
 .hero-copy { position: relative; z-index: 1; padding-bottom: 15px; }
 .hero-copy h1 {
-  margin: 25px 0 25px; color: var(--ink); font-size: clamp(52px, 6.1vw, 84px);
-  line-height: .87; letter-spacing: -.055em;
+  margin: 18px 0 30px; color: var(--ink); font-size: clamp(72px, 9.2vw, 120px);
+  line-height: .83; letter-spacing: -.06em;
 }
 .hero-copy h1 span, .hero-copy h1 em { display: block; }
 .hero-copy h1 em { padding-left: .28em; color: var(--burgundy); }
@@ -352,7 +352,7 @@ h1 em, h2 em { color: var(--burgundy); font-weight: 400; }
 @media (max-width: 900px) {
   .page-shell, .site-header { width: calc(100% - 64px); }
   .home-hero { min-height: 630px; grid-template-columns: 1.1fr .9fr; gap: 4%; }
-  .hero-copy h1 { font-size: clamp(50px, 6.2vw, 68px); }
+  .hero-copy h1 { font-size: clamp(52px, 6.2vw, 68px); }
   .portrait-frame { min-height: 390px; }
   .interest-inner { gap: 6%; }
   .about-story { gap: 7%; }
@@ -384,7 +384,7 @@ h1 em, h2 em { color: var(--burgundy); font-weight: 400; }
   .site-nav a { padding: 12px 0; }
   .site-nav a::after { bottom: 6px; right: auto; width: 40px; }
   .home-hero { min-height: 0; grid-template-columns: 1fr; gap: 38px; padding-block: 59px 74px; }
-  .hero-copy h1 { margin-block: 23px; font-size: clamp(50px, 13vw, 72px); }
+  .hero-copy h1 { margin-block: 23px; font-size: clamp(54px, 14vw, 74px); }
   .hero-intro { max-width: 100%; }
   .hero-portrait { width: min(86%, 390px); justify-self: end; margin-right: 7px; }
   .portrait-frame { min-height: min(105vw, 410px); }
@@ -443,7 +443,7 @@ h1 em, h2 em { color: var(--burgundy); font-weight: 400; }
   .footer-note { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 0; }
 }
 @media (max-width: 390px) {
-  .hero-copy h1 { font-size: 50px; }
+  .hero-copy h1 { font-size: clamp(47px, 14vw, 55px); }
   .hero-actions { align-items: flex-start; flex-direction: column; }
   .contact-note h2 { font-size: 48px; }
   .contact-circle { width: 76px; height: 76px; font-size: 12px; }

@@ -1,4 +1,4 @@
-# Sevda Agazade — SITE 1101 portfolio
+# Sevda Aghazade — SITE 1101 portfolio
 
 A lightweight personal portfolio built with plain HTML, CSS, and JavaScript for the SITE 1101 Individual Project. It uses no frameworks, build tools, or external dependencies, and can be published from the repository root with GitHub Pages.
 
