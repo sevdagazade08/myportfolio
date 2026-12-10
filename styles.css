@@ -667,3 +667,43 @@ html[data-theme="dark"] .theme-toggle { color: var(--cream); }
 html[data-theme="dark"] .theme-toggle-track { border-color: #68717b; }
 html[data-theme="dark"] .theme-toggle-track span { background: var(--rose); }
 html[data-theme="dark"] .theme-toggle:hover .theme-toggle-track { border-color: var(--rose); }
+
+.cat-guide {
+  position: fixed; z-index: 15; display: flex; width: max-content; max-width: 180px;
+  flex-direction: column; align-items: center; gap: 1px; pointer-events: none;
+  visibility: hidden; opacity: 0; transform: translateY(4px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+.cat-guide.is-visible { visibility: visible; opacity: 1; transform: translateY(0); }
+.cat-guide-bubble {
+  position: relative; max-width: 180px; padding: 8px 12px;
+  border: 1px solid var(--burgundy); border-radius: 14px; background: var(--cream);
+  box-shadow: 0 5px 16px rgba(34,24,24,.14); color: var(--ink);
+  font-size: 13px; line-height: 1.25; text-align: center;
+}
+.cat-guide-bubble::after {
+  position: absolute; bottom: -5px; left: calc(50% - 5px); width: 9px; height: 9px;
+  border-right: 1px solid var(--burgundy); border-bottom: 1px solid var(--burgundy);
+  background: var(--cream); content: ""; transform: rotate(45deg);
+}
+.cat-guide-illustration { display: block; width: 82px; height: auto; overflow: visible; animation: cat-guide-bob 2.8s ease-in-out infinite; }
+.cat-guide-body, .cat-guide-head { fill: #d9b8af; stroke: #622e3a; stroke-width: 2; stroke-linejoin: round; }
+.cat-guide-chest { fill: #fbf8f2; stroke: #622e3a; stroke-width: 1.5; stroke-linejoin: round; }
+.cat-guide-ear { fill: #c99ca4; }
+.cat-guide-face, .cat-guide-whiskers, .cat-guide-paw, .cat-guide-tail {
+  fill: none; stroke: #622e3a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.cat-guide-nose { fill: #622e3a; }
+.cat-guide-paw circle { fill: #fbf8f2; }
+.cat-guide-tail { transform-box: fill-box; transform-origin: 0% 50%; animation: cat-guide-tail 2.8s ease-in-out infinite; }
+html[data-theme="dark"] .cat-guide-bubble { border-color: var(--rose); background: #171d26; color: var(--cream); }
+html[data-theme="dark"] .cat-guide-bubble::after { border-color: var(--rose); background: #171d26; }
+
+@keyframes cat-guide-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes cat-guide-tail {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(8deg); }
+}
