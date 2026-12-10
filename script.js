@@ -1,5 +1,30 @@
 document.documentElement.classList.add("js");
 
+const themeButton = document.querySelector(".theme-toggle");
+const themePreferenceKey = "sevda-portfolio-theme";
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const storedTheme = localStorage.getItem(themePreferenceKey);
+
+document.documentElement.dataset.theme = storedTheme === "dark" ? "dark" : "light";
+
+const updateThemeButton = () => {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  themeButton.setAttribute("aria-pressed", String(isDark));
+  themeButton.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+  themeButton.querySelector(".theme-toggle-label").textContent = isDark ? "Light" : "Dark";
+  themeMeta.content = isDark ? "#10151c" : "#f5f0e7";
+};
+
+if (themeButton && themeMeta) {
+  updateThemeButton();
+  themeButton.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem(themePreferenceKey, nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    updateThemeButton();
+  });
+}
+
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
 

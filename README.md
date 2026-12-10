@@ -8,7 +8,7 @@ A lightweight personal portfolio built with plain HTML, CSS, and JavaScript for 
 - `about.html` — personal background, learning journey, and skills section
 - `projects.html` — Project 1, Hour of Code, and Robotics placeholders
 - `styles.css` — shared visual system and responsive layouts
-- `script.js` — mobile navigation, project detail toggles, and reduced-motion-aware reveals
+- `script.js` — theme switching, mobile navigation, project detail toggles, and reduced-motion-aware reveals
 
 ## Personalize the placeholders
 
@@ -18,6 +18,8 @@ A lightweight personal portfolio built with plain HTML, CSS, and JavaScript for 
 - Replace `https://github.com/your-username/your-repository` in the footer with the repository URL you want to share.
 
 The current Python, mathematics, logical thinking, creative problem-solving, Azerbaijani, and English descriptions reflect the proficiency details provided for this project.
+
+The site opens in light mode. Use the header theme toggle to switch to dark mode; your choice is saved in the browser.
 
 ## Preview and publish
 
