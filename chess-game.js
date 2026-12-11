@@ -16,9 +16,9 @@
       kingSquare: "c3",
       nextKingSquare: "a4",
       label: "KNIGHT MOVE",
-      factLabel: "01 / MATHEMATICS TEACHER",
-      title: "Mathematics teacher",
-      fact: "I teach mathematics and enjoy helping others understand difficult concepts."
+      factLabel: "01 / THE UNEXPECTED SIDE",
+      title: "The unexpected side",
+      fact: "A little plot twist about me... I once thought my future was in chemistry, but somehow mathematics and programming changed my direction."
     },
     {
       piece: "rook",
@@ -26,9 +26,9 @@
       kingSquare: "a4",
       nextKingSquare: "f4",
       label: "ROOK MOVE",
-      factLabel: "02 / MY EDUCATION",
-      title: "My education",
-      fact: "I study Mathematics at ADA University."
+      factLabel: "02 / THE ACADEMIC SIDE",
+      title: "The academic side",
+      fact: "Numbers are my thing. I study Mathematics at ADA University and also teach mathematics. I enjoy making complicated concepts easier to understand."
     },
     {
       piece: "bishop",
@@ -36,9 +36,9 @@
       kingSquare: "f4",
       nextKingSquare: "h8",
       label: "BISHOP MOVE",
-      factLabel: "03 / TECHNOLOGY & PROGRAMMING",
-      title: "Technology & programming",
-      fact: "I am interested in programming and enjoy turning creative ideas into digital projects."
+      factLabel: "03 / THE PUZZLE LOVER",
+      title: "The puzzle lover",
+      fact: "I love playing Sudoku and chess. I enjoy solving puzzles, challenging my mind and finding patterns."
     }
   ];
 
