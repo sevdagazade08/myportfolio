@@ -5,10 +5,12 @@ A lightweight personal portfolio built with plain HTML, CSS, and JavaScript for 
 ## Project files
 
 - `index.html` — home page, introduction, interests, and current learning
-- `about.html` — personal background, learning journey, and skills section
+- `about.html` — personal background, learning journey, skills, and interactive chess experience
 - `projects.html` — Project 1, Hour of Code, and Robotics placeholders
 - `styles.css` — shared visual system and responsive layouts
 - `script.js` — theme switching, mobile navigation, project detail toggles, and reduced-motion-aware reveals
+- `chess-engine.js` — legal chess move generation and computer move search
+- `chess-game.js` — About page chessboard, controls, and one-time personal story reveals
 
 ## Personalize the placeholders
 

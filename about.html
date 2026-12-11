@@ -8,6 +8,8 @@
   <title>About — Sevda Aghazade</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="chess-engine.js" defer></script>
+  <script src="chess-game.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -91,6 +93,49 @@
       </dl>
     </section>
 
+    <section class="chess-section page-shell lace-surface" id="chess" aria-labelledby="chess-title" data-reveal>
+      <header class="chess-heading">
+        <p class="eyebrow">A LITTLE STRATEGY</p>
+        <h2 id="chess-title">Make a move.<br><em>Discover more.</em></h2>
+        <p>You play Black against the computer. Capture my three marked pieces to reveal more about my education, interests, and goals.</p>
+      </header>
+
+      <div class="chess-layout">
+        <div class="chess-board-column">
+          <div class="chess-board-meta">
+            <span>WHITE <i>COMPUTER</i></span>
+            <span>BLACK <i>YOU</i></span>
+          </div>
+          <div class="chess-board-frame">
+            <div class="chess-board" id="chess-board" role="group" aria-label="Chessboard. You play Black against the computer."></div>
+          </div>
+          <div class="chess-game-footer">
+            <p class="chess-status" id="chess-status" role="status" aria-live="polite">The computer will make the opening move.</p>
+            <div class="chess-controls">
+              <button class="chess-control-button" id="chess-restart" type="button">Restart</button>
+              <button class="chess-control-button chess-control-primary" id="chess-new-game" type="button">New game</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="chess-discoveries" aria-label="About me discoveries">
+          <p class="eyebrow">THREE PIECES · THREE STORIES</p>
+          <h3>What each capture reveals</h3>
+          <p class="chess-discovery-note">Look for a small rose mark on my pieces. Your discoveries stay open if you restart the board.</p>
+          <div class="chess-progress">
+            <span>DISCOVERED</span>
+            <span id="chess-progress-count">0 / 3</span>
+          </div>
+          <ol class="chess-discovery-list">
+            <li data-discovery="education"><span class="chess-discovery-number">01</span><span>Education & university</span><span class="chess-discovery-state">Hidden</span></li>
+            <li data-discovery="interests"><span class="chess-discovery-number">02</span><span>Interests & skills</span><span class="chess-discovery-state">Hidden</span></li>
+            <li data-discovery="personality"><span class="chess-discovery-number">03</span><span>Personality & goals</span><span class="chess-discovery-state">Hidden</span></li>
+          </ol>
+          <p class="chess-key-note"><span aria-hidden="true">✦</span> Marked pieces unlock a story when captured.</p>
+        </aside>
+      </div>
+    </section>
+
     <section class="about-next lace-surface">
       <div class="page-shell about-next-inner" data-reveal>
         <p class="eyebrow">COURSE WORK</p>
@@ -99,6 +144,32 @@
       </div>
     </section>
   </main>
+
+  <dialog class="chess-dialog" id="chess-info-dialog" aria-labelledby="chess-info-title">
+    <p class="eyebrow" id="chess-info-topic"></p>
+    <h2 id="chess-info-title"></h2>
+    <p class="chess-dialog-copy" id="chess-info-copy"></p>
+    <button class="chess-control-button chess-control-primary" id="chess-info-continue" type="button">Continue playing</button>
+  </dialog>
+
+  <dialog class="chess-dialog chess-promotion-dialog" id="chess-promotion-dialog" aria-labelledby="chess-promotion-title">
+    <p class="eyebrow">PAWN PROMOTION</p>
+    <h2 id="chess-promotion-title">Choose a piece.</h2>
+    <div class="chess-promotion-choices" role="group" aria-label="Choose a promotion piece">
+      <button type="button" data-promotion="q" aria-label="Promote to queen">♛</button>
+      <button type="button" data-promotion="r" aria-label="Promote to rook">♜</button>
+      <button type="button" data-promotion="b" aria-label="Promote to bishop">♝</button>
+      <button type="button" data-promotion="n" aria-label="Promote to knight">♞</button>
+    </div>
+    <button class="chess-control-button" id="chess-promotion-cancel" type="button">Cancel</button>
+  </dialog>
+
+  <dialog class="chess-dialog" id="chess-thanks-dialog" aria-labelledby="chess-thanks-title">
+    <p class="eyebrow">THREE STORIES DISCOVERED</p>
+    <h2 id="chess-thanks-title">Thank you for exploring my About Me page.</h2>
+    <p class="chess-dialog-copy">I hope you enjoyed the game and learning a little more about me.</p>
+    <button class="chess-control-button chess-control-primary" id="chess-thanks-close" type="button">Back to the game</button>
+  </dialog>
 
   <footer class="site-footer-wrap lace-surface">
     <div class="site-footer page-shell">
