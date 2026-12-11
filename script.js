@@ -1,5 +1,60 @@
 document.documentElement.classList.add("js");
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ambientEffects = document.createElement("div");
+ambientEffects.className = "ambient-effects";
+ambientEffects.setAttribute("aria-hidden", "true");
+document.body.prepend(ambientEffects);
+
+if (!reduceMotion) {
+  const particles = [
+    { x: 8, y: 19, size: 3, duration: 35, delay: -12, drift: 14 },
+    { x: 17, y: 68, size: 2, duration: 42, delay: -23, drift: -12 },
+    { x: 29, y: 38, size: 4, duration: 38, delay: -8, drift: 18 },
+    { x: 38, y: 86, size: 2, duration: 44, delay: -31, drift: -15 },
+    { x: 47, y: 14, size: 3, duration: 37, delay: -17, drift: 11 },
+    { x: 56, y: 57, size: 2, duration: 41, delay: -27, drift: -18 },
+    { x: 66, y: 28, size: 4, duration: 34, delay: -5, drift: 13 },
+    { x: 74, y: 79, size: 2, duration: 46, delay: -34, drift: -11 },
+    { x: 83, y: 43, size: 3, duration: 39, delay: -19, drift: 17 },
+    { x: 92, y: 12, size: 2, duration: 43, delay: -29, drift: -14 },
+    { x: 13, y: 91, size: 3, duration: 36, delay: -15, drift: 12 },
+    { x: 88, y: 69, size: 4, duration: 40, delay: -25, drift: -16 },
+  ];
+
+  particles.forEach(({ x, y, size, duration, delay, drift }) => {
+    const particle = document.createElement("span");
+    particle.className = "ambient-particle";
+    particle.style.left = `${x}%`;
+    particle.style.top = `${y}%`;
+    particle.style.width = `${size}px`;
+    particle.style.height = `${size}px`;
+    particle.style.animationDuration = `${duration}s`;
+    particle.style.animationDelay = `${delay}s`;
+    particle.style.setProperty("--particle-drift", `${drift}px`);
+    ambientEffects.append(particle);
+  });
+
+  if (window.matchMedia("(pointer: fine)").matches) {
+    let pointerFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    window.addEventListener("pointermove", (event) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+
+      if (pointerFrame) return;
+      pointerFrame = window.requestAnimationFrame(() => {
+        pointerFrame = 0;
+        ambientEffects.style.setProperty("--pointer-x", `${pointerX}px`);
+        ambientEffects.style.setProperty("--pointer-y", `${pointerY}px`);
+        ambientEffects.classList.add("has-pointer");
+      });
+    }, { passive: true });
+  }
+}
+
 const themeButton = document.querySelector(".theme-toggle");
 const themePreferenceKey = "sevda-portfolio-theme";
 const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -67,13 +122,14 @@ document.querySelectorAll(".details-button").forEach((button) => {
     const isExpanded = button.getAttribute("aria-expanded") === "true";
     button.setAttribute("aria-expanded", String(!isExpanded));
     panel.hidden = isExpanded;
-    label.textContent = isExpanded ? "View project details" : "Hide project details";
+    if (!button.hasAttribute("data-keep-label")) {
+      label.textContent = isExpanded ? "View project details" : "Hide project details";
+    }
     icon.textContent = isExpanded ? "+" : "−";
   });
 });
 
 const revealItems = document.querySelectorAll("[data-reveal]");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if ("IntersectionObserver" in window && !reduceMotion) {
   const revealObserver = new IntersectionObserver((entries, observer) => {

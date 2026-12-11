@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#f5f0e7">
   <meta name="description" content="Learn three things about Sevda Aghazade through a three-move chess mini-game.">
   <title>About — Sevda Aghazade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <script src="chess-game.js" defer></script>
@@ -14,7 +17,6 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="index.html" aria-label="Sevda Aghazade, home">
-      <span class="wordmark-mark">S<span>A</span></span>
       <span class="wordmark-caption">SEVDA<br>AGHAZADE</span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -22,10 +24,9 @@
       <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="index.html">Home <span>01</span></a>
-      <a href="about.html" aria-current="page">About <span>02</span></a>
-      <a href="projects.html">Projects <span>03</span></a>
-      <a href="#chess">Chess <span>04</span></a>
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="projects.html">Projects</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
       <span class="theme-toggle-icons" aria-hidden="true">
@@ -39,9 +40,7 @@
   <main id="main">
     <section class="mini-chess-section page-shell lace-surface" id="chess" aria-labelledby="chess-title">
       <header class="mini-chess-heading">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> THREE ROUNDS / ONE INTRODUCTION</p>
         <h1 id="chess-title">Meet me<br><em>in three moves.</em></h1>
-        <p>Capture the king with each highlighted piece to reveal three things about me.</p>
       </header>
 
       <div class="mini-chess-layout">
@@ -57,7 +56,7 @@
         </div>
 
         <aside class="mini-chess-panel" id="chess-panel" aria-live="polite" aria-atomic="true">
-          <p class="eyebrow" id="chess-fact-label">YOUR INTRODUCTION</p>
+          <p class="eyebrow" id="chess-fact-label">Let's Play My Favorite Game</p>
           <h2 id="chess-panel-title">Start with the knight.</h2>
           <p class="mini-chess-panel-copy" id="chess-panel-copy">Select the highlighted piece, then move it to the king.</p>
           <div class="mini-chess-progress" role="progressbar" aria-label="Chess rounds completed" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">

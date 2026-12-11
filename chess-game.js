@@ -4,17 +4,17 @@
 
   const symbols = { knight: "♘", rook: "♖", bishop: "♗", king: "♚" };
   const pieces = {
-    knight: { color: "white", type: "knight", position: "b1" },
-    rook: { color: "white", type: "rook", position: "a1" },
-    bishop: { color: "white", type: "bishop", position: "c1" },
-    king: { color: "black", type: "king", position: "c3" }
+    knight: { color: "white", type: "knight", position: "f2" },
+    rook: { color: "white", type: "rook", position: "b1" },
+    bishop: { color: "white", type: "bishop", position: "h7" },
+    king: { color: "black", type: "king", position: "g4" }
   };
   const rounds = [
     {
       piece: "knight",
-      from: "b1",
-      kingSquare: "c3",
-      nextKingSquare: "a4",
+      from: "f2",
+      kingSquare: "g4",
+      nextKingSquare: "b5",
       label: "KNIGHT MOVE",
       factLabel: "01 / THE UNEXPECTED SIDE",
       title: "The unexpected side",
@@ -22,9 +22,9 @@
     },
     {
       piece: "rook",
-      from: "a1",
-      kingSquare: "a4",
-      nextKingSquare: "f4",
+      from: "b1",
+      kingSquare: "b5",
+      nextKingSquare: "e4",
       label: "ROOK MOVE",
       factLabel: "02 / THE ACADEMIC SIDE",
       title: "The academic side",
@@ -32,8 +32,8 @@
     },
     {
       piece: "bishop",
-      from: "c1",
-      kingSquare: "f4",
+      from: "h7",
+      kingSquare: "e4",
       nextKingSquare: "h8",
       label: "BISHOP MOVE",
       factLabel: "03 / THE PUZZLE LOVER",
@@ -282,16 +282,16 @@
   };
 
   const resetGame = () => {
-    pieces.knight.position = "b1";
-    pieces.rook.position = "a1";
-    pieces.bishop.position = "c1";
+    pieces.knight.position = "f2";
+    pieces.rook.position = "b1";
+    pieces.bishop.position = "h7";
     pieces.king.position = rounds[0].kingSquare;
     roundIndex = 0;
     selectedPiece = null;
     dragFrom = null;
     isAnimating = false;
     isComplete = false;
-    factLabel.textContent = "YOUR INTRODUCTION";
+    factLabel.textContent = "Let's Play My Favorite Game";
     panelTitle.textContent = "Start with the knight.";
     panelCopy.textContent = "Select the highlighted piece, then move it to the king.";
     finishPanel.hidden = true;

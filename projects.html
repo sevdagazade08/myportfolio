@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f0e7">
-  <meta name="description" content="A collection of Sevda Aghazade's SITE 1101 project work, with details to be added.">
+  <meta name="description" content="A collection of Sevda Aghazade's SITE 1101 projects: Logic Gates, Hour of AI, and Robot Navigation.">
   <title>Projects — Sevda Aghazade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -13,7 +16,6 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="index.html" aria-label="Sevda Aghazade, home">
-      <span class="wordmark-mark">S<span>A</span></span>
       <span class="wordmark-caption">SEVDA<br>AGHAZADE</span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -21,10 +23,9 @@
       <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="index.html">Home <span>01</span></a>
-      <a href="about.html">About <span>02</span></a>
-      <a href="projects.html" aria-current="page">Projects <span>03</span></a>
-      <a href="about.html#skills">Skills <span>04</span></a>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
       <span class="theme-toggle-icons" aria-hidden="true">
@@ -39,66 +40,63 @@
     <section class="page-intro projects-intro page-shell lace-surface" data-reveal>
       <p class="eyebrow"><span class="eyebrow-dot"></span> SITE 1101 · INDIVIDUAL PROJECT</p>
       <h1>Course<br><em>projects.</em></h1>
-      <p class="page-intro-note">Project descriptions and images will be added when details are available.</p>
+      <p class="page-intro-note">Here, you can explore the projects I worked on during my first semester in Information Systems.</p>
       <span class="page-intro-number">03<br><i>— 03</i></span>
     </section>
 
-    <section class="project-list page-shell" aria-label="Project placeholders">
+    <section class="project-list page-shell" aria-label="Student projects">
       <article class="project-entry project-entry-featured" id="project-01" data-reveal>
-        <div class="project-visual project-visual-one lace-surface" role="img" aria-label="Placeholder image for Project 1">
-          <span class="visual-index">01 / PROJECT IMAGE</span>
-          <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
-          <span class="visual-type-one">PROJECT<br>ONE</span>
-          <span class="visual-foot">IMAGE PLACEHOLDER</span>
+        <div class="project-visual project-visual-one">
+          <div class="project-image-frame">
+            <img class="project-image" src="images/logic-gates.jpg" alt="Students working together at a laboratory electronics bench">
+          </div>
+          <div class="project-image-frame">
+            <img class="project-image" src="images/logic-gates-02.jpg" alt="Students assembling a circuit on a breadboard in the laboratory">
+          </div>
         </div>
         <div class="project-description project-description-featured">
           <div class="project-number">01<span>—</span></div>
           <div class="project-text">
-            <p class="eyebrow">PROJECT PLACEHOLDER</p>
-            <h2>Project 1</h2>
-            <p>[Add a brief project description.]</p>
-            <button class="details-button" type="button" aria-expanded="false" aria-controls="project-01-details"><span class="details-label">View project details</span> <span class="details-icon" aria-hidden="true">+</span></button>
-            <div class="project-detail-panel" id="project-01-details" hidden>[Add the project brief, your role, and what you learned.]</div>
+            <p class="eyebrow">LABORATORY PROJECT</p>
+            <h2>Logic Gates</h2>
+            <p>In the laboratory, we built AND, OR and XOR gates, then recorded a video demonstrating how they work.</p>
+            <button class="details-button" type="button" aria-expanded="false" aria-controls="project-01-details" data-keep-label><span class="details-label">View project details</span> <span class="details-icon" aria-hidden="true">+</span></button>
+            <div class="project-detail-panel" id="project-01-details" hidden>A lot of tears, chaos, and Medina's punishment. 😭</div>
           </div>
         </div>
       </article>
 
-      <article class="project-entry project-entry-offset" id="hour-of-code" data-reveal>
-        <div class="project-visual project-visual-two lace-surface" role="img" aria-label="Placeholder image for Hour of Code">
-          <span class="visual-index">02 / IMAGE PLACEHOLDER</span>
-          <span class="visual-sun"></span>
-          <span class="visual-columns"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="visual-type-two">HOUR<br>OF CODE</span>
-          <span class="visual-foot">ADD YOUR PROJECT IMAGE</span>
+      <article class="project-entry project-entry-offset" id="hour-of-ai" data-reveal>
+        <div class="project-visual project-visual-two lace-surface hour-ai-visual">
+          <figure class="hour-ai-photo hour-ai-photo--classroom">
+            <img src="images/hour-of-ai-02.jpg" alt="Students learning together during an Hour of AI school visit">
+          </figure>
         </div>
         <div class="project-description">
           <div class="project-number">02<span>—</span></div>
           <div class="project-text">
-            <p class="eyebrow">PROJECT PLACEHOLDER</p>
-            <h2>Hour of Code</h2>
-            <p>[Add a brief description of your Hour of Code work.]</p>
-            <button class="details-button" type="button" aria-expanded="false" aria-controls="hour-of-code-details"><span class="details-label">View project details</span> <span class="details-icon" aria-hidden="true">+</span></button>
-            <div class="project-detail-panel" id="hour-of-code-details" hidden>[Add what you worked on and the tools or ideas involved.]</div>
+            <p class="eyebrow">SCHOOL VISIT</p>
+            <h2>Hour of AI</h2>
+            <p>We visited a school, taught children about the Bug Arena game and introduced them to ADA University.</p>
+            <button class="details-button" type="button" aria-expanded="false" aria-controls="hour-of-ai-details"><span class="details-label">View project details</span> <span class="details-icon" aria-hidden="true">+</span></button>
+            <div class="project-detail-panel" id="hour-of-ai-details" hidden>The school was an old building in Binagadi, and teaching in the cold was quite difficult. But when we thought about how those children studied in the same conditions every day, we knew we had to do our best. It was a really beautiful and meaningful experience. And this time, Medina didn't punish us!</div>
           </div>
         </div>
       </article>
 
-      <article class="project-entry project-entry-wide" id="robotics" data-reveal>
+      <article class="project-entry project-entry-wide" id="robot-navigation" data-reveal>
         <div class="project-description project-description-top">
           <div class="project-number">03<span>—</span></div>
           <div class="project-text">
-            <p class="eyebrow">PROJECT PLACEHOLDER</p>
-            <h2>Robotics</h2>
-            <p>[Add a brief description of your robotics project.]</p>
-            <button class="details-button" type="button" aria-expanded="false" aria-controls="robotics-details"><span class="details-label">View project details</span> <span class="details-icon" aria-hidden="true">+</span></button>
-            <div class="project-detail-panel" id="robotics-details" hidden>[Add the project goal, your role, and what you learned.]</div>
+            <p class="eyebrow">ROBOTICS PROJECT</p>
+            <h2>Robot Navigation</h2>
+            <p>We wrote code to make a robot follow a specific path and reach its destination correctly.</p>
+            <button class="details-button" type="button" aria-expanded="false" aria-controls="robot-navigation-details"><span class="details-label">View project details</span> <span class="details-icon" aria-hidden="true">+</span></button>
+            <div class="project-detail-panel" id="robot-navigation-details" hidden>This project came with more than its fair share of tears and chaos. The lights went out, our robot stopped working, and our cable decided not to cooperate. So many unexpected things happened along the way! Despite all the problems, we did our best, kept trying and somehow managed to create video content out of the whole experience.</div>
           </div>
         </div>
-        <div class="project-visual project-visual-three lace-surface" role="img" aria-label="Placeholder image for Robotics">
-          <span class="visual-index">03 / IMAGE PLACEHOLDER</span>
-          <span class="visual-big-type">ROBOTICS</span>
-          <span class="visual-frame"></span>
-          <span class="visual-foot">ADD YOUR PROJECT IMAGE</span>
+        <div class="project-visual project-visual-three lace-surface robot-navigation-visual">
+          <img class="robot-navigation-image" src="images/robot-navigation.jpg" alt="Students working together to program a robot">
         </div>
       </article>
     </section>
