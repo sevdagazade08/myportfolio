@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f0e7">
-  <meta name="description" content="Learn about Sevda Aghazade, her studies at ADA University, interests, and learning journey.">
+  <meta name="description" content="Learn three things about Sevda Aghazade through a three-move chess mini-game.">
   <title>About — Sevda Aghazade</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
-  <script src="chess-engine.js" defer></script>
   <script src="chess-game.js" defer></script>
 </head>
 <body>
@@ -26,7 +25,7 @@
       <a href="index.html">Home <span>01</span></a>
       <a href="about.html" aria-current="page">About <span>02</span></a>
       <a href="projects.html">Projects <span>03</span></a>
-      <a href="#skills">Skills <span>04</span></a>
+      <a href="#chess">Chess <span>04</span></a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
       <span class="theme-toggle-icons" aria-hidden="true">
@@ -38,138 +37,42 @@
   </header>
 
   <main id="main">
-    <section class="page-intro page-shell lace-surface" data-reveal>
-      <p class="eyebrow"><span class="eyebrow-dot"></span> BACKGROUND & CURRENT LEARNING</p>
-      <h1>About<br><em>me.</em></h1>
-      <p class="page-intro-note">My studies, interests, and learning goals.</p>
-      <span class="page-intro-number">02<br><i>— 03</i></span>
-    </section>
-
-    <section class="about-story page-shell">
-      <aside class="story-aside" data-reveal>
-        <p class="eyebrow">PERSONALITY</p>
-        <span class="story-aside-mark" aria-hidden="true">S.A.</span>
-        <p>Thoughtful<br>Curious<br>Analytical<br>Independent</p>
-      </aside>
-      <div class="story-copy">
-        <article class="story-chapter" id="background" data-reveal>
-          <span class="chapter-number">01 / BACKGROUND</span>
-          <h2>My Background</h2>
-          <p>I’m currently studying in the Foundation Program at ADA University.</p>
-        </article>
-        <article class="story-chapter" id="how-i-think" data-reveal>
-          <span class="chapter-number">02 / HOW I THINK</span>
-          <h2>How I Think</h2>
-          <p>Mathematics and logical reasoning are strengths for me. I enjoy identifying patterns and breaking problems into smaller steps.</p>
-        </article>
-        <article class="story-chapter" id="learning-journey" data-reveal>
-          <span class="chapter-number">03 / LEARNING JOURNEY</span>
-          <h2>My Learning Journey</h2>
-          <p>I’m at beginner level in Python. I’ve practiced basic concepts and exercises, and I’m continuing to develop my programming skills.</p>
-        </article>
-        <article class="story-chapter" id="beyond-academics" data-reveal>
-          <span class="chapter-number">04 / BEYOND ACADEMICS</span>
-          <h2>Beyond Academics</h2>
-          <p>I enjoy exploring new subjects and approaching problems creatively. I also value learning independently and developing new skills.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="skills-section page-shell section-pad" id="skills" aria-labelledby="skills-title">
-      <div class="skills-intro" data-reveal>
-        <p class="eyebrow">SKILLS & LANGUAGES</p>
-        <h2 id="skills-title">Current<br><em>proficiency.</em></h2>
-        <p>These levels reflect my current experience.</p>
-      </div>
-      <dl class="skill-list">
-        <div class="skill-row" data-reveal><dt>Python</dt><dd>Beginner <span>Currently learning</span></dd></div>
-        <div class="skill-row" data-reveal><dt>Mathematical problem-solving</dt><dd>Strong</dd></div>
-        <div class="skill-row" data-reveal><dt>Logical thinking</dt><dd>Strong</dd></div>
-        <div class="skill-row" data-reveal><dt>Creative problem-solving</dt><dd>Developing</dd></div>
-        <div class="skill-row" data-reveal><dt>Analytical thinking</dt><dd>[Add your level]</dd></div>
-        <div class="skill-row" data-reveal><dt>Independent learning</dt><dd>[Add your level]</dd></div>
-        <div class="skill-row" data-reveal><dt>Azerbaijani</dt><dd>Native</dd></div>
-        <div class="skill-row" data-reveal><dt>English</dt><dd>Developing</dd></div>
-      </dl>
-    </section>
-
-    <section class="chess-section page-shell lace-surface" id="chess" aria-labelledby="chess-title" data-reveal>
-      <header class="chess-heading">
-        <p class="eyebrow">A LITTLE STRATEGY</p>
-        <h2 id="chess-title">Make a move.<br><em>Discover more.</em></h2>
-        <p>You play Black against the computer. Capture my three marked pieces to reveal more about my education, interests, and goals.</p>
+    <section class="mini-chess-section page-shell lace-surface" id="chess" aria-labelledby="chess-title">
+      <header class="mini-chess-heading">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> THREE ROUNDS / ONE INTRODUCTION</p>
+        <h1 id="chess-title">Meet me<br><em>in three moves.</em></h1>
+        <p>Capture the king with each highlighted piece to reveal three things about me.</p>
       </header>
 
-      <div class="chess-layout">
-        <div class="chess-board-column">
-          <div class="chess-board-meta">
-            <span>WHITE <i>COMPUTER</i></span>
-            <span>BLACK <i>YOU</i></span>
+      <div class="mini-chess-layout">
+        <div class="mini-chess-board-column">
+          <div class="mini-chess-round">
+            <span id="chess-round-label">ROUND 01 / 03</span>
+            <span id="chess-piece-label">KNIGHT MOVE</span>
           </div>
-          <div class="chess-board-frame">
-            <div class="chess-board" id="chess-board" role="group" aria-label="Chessboard. You play Black against the computer."></div>
+          <div class="mini-chess-board-frame">
+            <div class="mini-chess-board" id="chess-board" role="group" aria-label="Four-piece chess challenge"></div>
           </div>
-          <div class="chess-game-footer">
-            <p class="chess-status" id="chess-status" role="status" aria-live="polite">The computer will make the opening move.</p>
-            <div class="chess-controls">
-              <button class="chess-control-button" id="chess-restart" type="button">Restart</button>
-              <button class="chess-control-button chess-control-primary" id="chess-new-game" type="button">New game</button>
-            </div>
-          </div>
+          <p class="mini-chess-status" id="chess-status" role="status" aria-live="polite">Move the knight to capture the king.</p>
         </div>
 
-        <aside class="chess-discoveries" aria-label="About me discoveries">
-          <p class="eyebrow">THREE PIECES · THREE STORIES</p>
-          <h3>What each capture reveals</h3>
-          <p class="chess-discovery-note">Look for a small rose mark on my pieces. Your discoveries stay open if you restart the board.</p>
-          <div class="chess-progress">
-            <span>DISCOVERED</span>
-            <span id="chess-progress-count">0 / 3</span>
+        <aside class="mini-chess-panel" id="chess-panel" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow" id="chess-fact-label">YOUR INTRODUCTION</p>
+          <h2 id="chess-panel-title">Start with the knight.</h2>
+          <p class="mini-chess-panel-copy" id="chess-panel-copy">Select the highlighted piece, then move it to the king.</p>
+          <div class="mini-chess-progress" role="progressbar" aria-label="Chess rounds completed" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+            <span class="mini-chess-progress-fill"></span>
           </div>
-          <ol class="chess-discovery-list">
-            <li data-discovery="education"><span class="chess-discovery-number">01</span><span>Education & university</span><span class="chess-discovery-state">Hidden</span></li>
-            <li data-discovery="interests"><span class="chess-discovery-number">02</span><span>Interests & skills</span><span class="chess-discovery-state">Hidden</span></li>
-            <li data-discovery="personality"><span class="chess-discovery-number">03</span><span>Personality & goals</span><span class="chess-discovery-state">Hidden</span></li>
-          </ol>
-          <p class="chess-key-note"><span aria-hidden="true">✦</span> Marked pieces unlock a story when captured.</p>
+          <p class="mini-chess-progress-label" id="chess-progress-label">0 of 3 captures</p>
+          <div class="mini-chess-finish" id="chess-finish" hidden>
+            <h3>Now you know me a little better!</h3>
+            <p>Three pieces, three moves, three things about me. Thanks for playing!</p>
+            <button class="mini-chess-replay" id="chess-replay" type="button">Play Again</button>
+          </div>
         </aside>
       </div>
     </section>
-
-    <section class="about-next lace-surface">
-      <div class="page-shell about-next-inner" data-reveal>
-        <p class="eyebrow">COURSE WORK</p>
-        <h2>Project<br><em>work.</em></h2>
-        <a class="text-link text-link-light" href="projects.html">View projects <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
   </main>
-
-  <dialog class="chess-dialog" id="chess-info-dialog" aria-labelledby="chess-info-title">
-    <p class="eyebrow" id="chess-info-topic"></p>
-    <h2 id="chess-info-title"></h2>
-    <p class="chess-dialog-copy" id="chess-info-copy"></p>
-    <button class="chess-control-button chess-control-primary" id="chess-info-continue" type="button">Continue playing</button>
-  </dialog>
-
-  <dialog class="chess-dialog chess-promotion-dialog" id="chess-promotion-dialog" aria-labelledby="chess-promotion-title">
-    <p class="eyebrow">PAWN PROMOTION</p>
-    <h2 id="chess-promotion-title">Choose a piece.</h2>
-    <div class="chess-promotion-choices" role="group" aria-label="Choose a promotion piece">
-      <button type="button" data-promotion="q" aria-label="Promote to queen">♛</button>
-      <button type="button" data-promotion="r" aria-label="Promote to rook">♜</button>
-      <button type="button" data-promotion="b" aria-label="Promote to bishop">♝</button>
-      <button type="button" data-promotion="n" aria-label="Promote to knight">♞</button>
-    </div>
-    <button class="chess-control-button" id="chess-promotion-cancel" type="button">Cancel</button>
-  </dialog>
-
-  <dialog class="chess-dialog" id="chess-thanks-dialog" aria-labelledby="chess-thanks-title">
-    <p class="eyebrow">THREE STORIES DISCOVERED</p>
-    <h2 id="chess-thanks-title">Thank you for exploring my About Me page.</h2>
-    <p class="chess-dialog-copy">I hope you enjoyed the game and learning a little more about me.</p>
-    <button class="chess-control-button chess-control-primary" id="chess-thanks-close" type="button">Back to the game</button>
-  </dialog>
 
   <footer class="site-footer-wrap lace-surface">
     <div class="site-footer page-shell">

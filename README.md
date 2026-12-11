@@ -5,21 +5,17 @@ A lightweight personal portfolio built with plain HTML, CSS, and JavaScript for 
 ## Project files
 
 - `index.html` — home page, introduction, interests, and current learning
-- `about.html` — personal background, learning journey, skills, and interactive chess experience
+- `about.html` — a three-round chess mini-game that introduces Sevda through three facts
 - `projects.html` — Project 1, Hour of Code, and Robotics placeholders
 - `styles.css` — shared visual system and responsive layouts
 - `script.js` — theme switching, mobile navigation, project detail toggles, and reduced-motion-aware reveals
-- `chess-engine.js` — legal chess move generation and computer move search
-- `chess-game.js` — About page chessboard, controls, and one-time personal story reveals
+- `chess-game.js` — the four-piece capture challenges, fact reveals, animations, and replay control
 
 ## Personalize the placeholders
 
 - Replace the profile portrait placeholder with your photo and descriptive alt text.
 - Add accurate summaries, images, and details for each project in `projects.html`.
-- Choose proficiency levels for Analytical Thinking and Independent Learning in `about.html`.
 - Replace `https://github.com/your-username/your-repository` in the footer with the repository URL you want to share.
-
-The current Python, mathematics, logical thinking, creative problem-solving, Azerbaijani, and English descriptions reflect the proficiency details provided for this project.
 
 The site opens in light mode. Use the header theme toggle to switch to dark mode; your choice is saved in the browser.
 
