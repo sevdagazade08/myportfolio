@@ -52,6 +52,8 @@
   const progressBar = document.querySelector(".mini-chess-progress");
   const progressFill = document.querySelector(".mini-chess-progress-fill");
   const progressLabel = document.querySelector("#chess-progress-label");
+  const finishPhoto = document.querySelector("#chess-finish-photo");
+  const celebrationEffects = document.querySelector("#chess-celebration");
   const finishPanel = document.querySelector("#chess-finish");
   const replayButton = document.querySelector("#chess-replay");
   const squareElements = new Map();
@@ -62,6 +64,9 @@
   let dragFrom = null;
   let isAnimating = false;
   let isComplete = false;
+  let celebrationAudioContext = null;
+  let celebrationSoundPlayed = false;
+  let audioSupportWarningShown = false;
 
   const currentRound = () => rounds[roundIndex] || null;
   const activePiece = () => currentRound()?.piece || null;
@@ -152,6 +157,73 @@
 
   const setStatus = (message) => {
     statusLabel.textContent = message;
+  };
+
+  const getCelebrationAudioContext = () => {
+    if (celebrationAudioContext) return celebrationAudioContext;
+    if (typeof window.AudioContext !== "function") {
+      if (!audioSupportWarningShown) {
+        console.error("Web Audio is unavailable; the chess celebration sound cannot play.");
+        audioSupportWarningShown = true;
+      }
+      return null;
+    }
+
+    try {
+      celebrationAudioContext = new window.AudioContext();
+    } catch (error) {
+      console.error("Could not initialize the chess celebration sound.", error);
+      audioSupportWarningShown = true;
+      return null;
+    }
+    return celebrationAudioContext;
+  };
+
+  const primeCelebrationAudio = () => {
+    const context = getCelebrationAudioContext();
+    if (context?.state === "suspended") {
+      context.resume().catch((error) => {
+        console.error("Could not resume the chess celebration sound.", error);
+      });
+    }
+  };
+
+  const playCelebrationSound = () => {
+    if (celebrationSoundPlayed) return;
+    celebrationSoundPlayed = true;
+    const context = getCelebrationAudioContext();
+    if (!context) return;
+
+    const playNotes = () => {
+      if (context.state !== "running") {
+        console.error("The chess celebration sound could not start because audio is suspended.");
+        return;
+      }
+
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((frequency, index) => {
+        const start = context.currentTime + 0.02 + index * 0.095;
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.04, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.23);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(start);
+        oscillator.stop(start + 0.25);
+      });
+    };
+
+    if (context.state === "running") {
+      playNotes();
+    } else {
+      context.resume().then(playNotes).catch((error) => {
+        console.error("Could not play the chess celebration sound.", error);
+      });
+    }
   };
 
   const handleSquareClick = (squareName) => {
@@ -257,7 +329,12 @@
     factLabel.textContent = round.factLabel;
     panelTitle.textContent = round.title;
     panelCopy.textContent = round.fact;
-    if (isComplete) finishPanel.hidden = false;
+    if (isComplete) {
+      finishPhoto.hidden = false;
+      celebrationEffects.hidden = false;
+      finishPanel.hidden = false;
+      playCelebrationSound();
+    }
     panel.classList.remove("is-updating");
   };
 
@@ -271,6 +348,7 @@
       return;
     }
 
+    primeCelebrationAudio();
     isAnimating = true;
     selectedPiece = null;
     setStatus(`${round.piece[0].toUpperCase()}${round.piece.slice(1)} captures the king.`);
@@ -294,7 +372,10 @@
     factLabel.textContent = "Let's Play My Favorite Game";
     panelTitle.textContent = "Start with the knight.";
     panelCopy.textContent = "Select the highlighted piece, then move it to the king.";
+    finishPhoto.hidden = true;
+    celebrationEffects.hidden = true;
     finishPanel.hidden = true;
+    celebrationSoundPlayed = false;
     panel.classList.remove("is-updating");
     renderBoard();
     setStatus("Move the knight to capture the king.");

@@ -323,7 +323,7 @@ h1 em, h2 em { color: var(--burgundy); font-weight: 400; }
 .mini-chess-board-column { min-width: 0; max-width: 690px; }
 .mini-chess-round { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 14px; color: var(--navy); font-size: 12px; font-weight: 600; letter-spacing: .13em; }
 .mini-chess-round span:last-child { color: var(--burgundy); }
-.mini-chess-board-frame { padding: 8px; border: 1px solid rgba(41,57,67,.28); background: var(--navy); box-shadow: 0 18px 48px rgba(28,37,42,.16); }
+.mini-chess-board-frame { position: relative; padding: 8px; border: 1px solid rgba(41,57,67,.28); background: var(--navy); box-shadow: 0 18px 48px rgba(28,37,42,.16); }
 .mini-chess-board { display: grid; width: 100%; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); aspect-ratio: 1; overflow: hidden; }
 .mini-chess-square {
   position: relative; display: grid; min-width: 0; min-height: 0; place-items: center; overflow: hidden;
@@ -362,13 +362,91 @@ h1 em, h2 em { color: var(--burgundy); font-weight: 400; }
 .mini-chess-progress-fill { display: block; width: 100%; height: 100%; background: var(--burgundy); transform: scaleX(0); transform-origin: left center; transition: transform .42s cubic-bezier(.2,.7,.2,1); }
 .mini-chess-progress-label { margin: 11px 0 0; color: var(--muted); font-size: 13px; }
 .mini-chess-finish { margin-top: 27px; padding-top: 23px; border-top: 1px solid var(--line); animation: mini-chess-finish-in .45s ease both; }
-.mini-chess-finish h3 { margin: 0 0 10px; color: var(--navy); font-family: var(--serif); font-size: 27px; font-weight: 400; line-height: 1.15; }
+.mini-chess-finish-photo {
+  position: absolute; z-index: 5; top: 50%; left: 50%; width: min(58%, 320px); margin: 0; overflow: hidden;
+  border: 1px solid rgba(41,57,67,.24); border-radius: 2px; box-shadow: 0 12px 30px rgba(41,57,67,.15);
+  transform: translate(-50%, -50%);
+  animation: mini-chess-photo-reveal .75s cubic-bezier(.2,.7,.2,1) both;
+}
+.mini-chess-finish-photo img { display: block; width: 100%; height: auto; }
+.mini-chess-finish-photo::after {
+  position: absolute; right: 0; bottom: 0; left: 0; height: 38%; pointer-events: none;
+  background: linear-gradient(transparent, rgba(17,26,36,.76)); content: "";
+}
+.mini-chess-finish-photo figcaption {
+  position: absolute; z-index: 1; right: 12px; bottom: 17px; left: 12px;
+  color: #fff1ce; background: linear-gradient(100deg, #fff1ce, #eac16e 38%, #e7b5c0 70%, #fff1ce);
+  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.78));
+  font-family: var(--sans); font-size: clamp(17px, 2.4vw, 25px);
+  font-weight: 700; line-height: 1.15; letter-spacing: .065em; text-align: center;
+}
+.mini-chess-celebration { position: absolute; z-index: 6; inset: 0; overflow: hidden; pointer-events: none; }
+.mini-chess-confetti-piece {
+  position: absolute; width: 6px; height: 11px; border-radius: 2px; opacity: 0;
+  animation: mini-chess-confetti-pop 1.25s cubic-bezier(.15,.7,.25,1) var(--delay) both;
+}
+.mini-chess-confetti-piece:nth-child(1) { top: 24%; left: 14%; background: #d9b8af; --dx: -18px; --dy: -35px; --turn: 220deg; --delay: 0s; }
+.mini-chess-confetti-piece:nth-child(2) { top: 19%; left: 86%; background: #eac16e; --dx: 20px; --dy: -32px; --turn: -190deg; --delay: .04s; }
+.mini-chess-confetti-piece:nth-child(3) { top: 47%; left: 8%; background: #78918f; --dx: -28px; --dy: -12px; --turn: 240deg; --delay: .08s; }
+.mini-chess-confetti-piece:nth-child(4) { top: 48%; left: 92%; background: #f1e4d6; --dx: 28px; --dy: -10px; --turn: -230deg; --delay: .02s; }
+.mini-chess-confetti-piece:nth-child(5) { top: 76%; left: 16%; background: #eac16e; --dx: -22px; --dy: 20px; --turn: 200deg; --delay: .12s; }
+.mini-chess-confetti-piece:nth-child(6) { top: 78%; left: 84%; background: #d9b8af; --dx: 24px; --dy: 22px; --turn: -200deg; --delay: .06s; }
+.mini-chess-confetti-piece:nth-child(7) { top: 11%; left: 37%; background: #78918f; --dx: -14px; --dy: -26px; --turn: 180deg; --delay: .1s; }
+.mini-chess-confetti-piece:nth-child(8) { top: 12%; left: 64%; background: #f1e4d6; --dx: 15px; --dy: -27px; --turn: -180deg; --delay: .14s; }
+.mini-chess-confetti-piece:nth-child(9) { top: 89%; left: 34%; background: #e7b5c0; --dx: -15px; --dy: 25px; --turn: 220deg; --delay: .05s; }
+.mini-chess-confetti-piece:nth-child(10) { top: 90%; left: 67%; background: #eac16e; --dx: 17px; --dy: 24px; --turn: -220deg; --delay: .11s; }
+.mini-chess-confetti-piece:nth-child(11) { top: 33%; left: 5%; background: #f1e4d6; --dx: -25px; --dy: -18px; --turn: 210deg; --delay: .16s; }
+.mini-chess-confetti-piece:nth-child(12) { top: 66%; left: 95%; background: #78918f; --dx: 25px; --dy: 16px; --turn: -210deg; --delay: .09s; }
+.mini-chess-sparkle {
+  position: absolute; opacity: 0; font-size: 23px; line-height: 1;
+  text-shadow: 0 0 12px currentColor; animation: mini-chess-sparkle-pop .95s ease-out var(--delay) both;
+}
+.mini-chess-sparkle--one { top: 28%; left: 17%; color: #f2d487; --delay: .05s; }
+.mini-chess-sparkle--two { top: 25%; right: 16%; color: #f1e4d6; --delay: .16s; }
+.mini-chess-sparkle--three { bottom: 24%; left: 18%; color: #e7b5c0; --delay: .12s; }
+.mini-chess-sparkle--four { right: 17%; bottom: 23%; color: #d9b8af; --delay: .08s; }
+.mini-chess-firework {
+  position: absolute; width: 42px; aspect-ratio: 1; border-radius: 50%; opacity: 0;
+  background:
+    radial-gradient(circle at 50% 0, currentColor 0 1.6px, transparent 2.5px),
+    radial-gradient(circle at 85% 15%, currentColor 0 1.6px, transparent 2.5px),
+    radial-gradient(circle at 100% 50%, currentColor 0 1.6px, transparent 2.5px),
+    radial-gradient(circle at 85% 85%, currentColor 0 1.6px, transparent 2.5px),
+    radial-gradient(circle at 50% 100%, currentColor 0 1.6px, transparent 2.5px),
+    radial-gradient(circle at 15% 85%, currentColor 0 1.6px, transparent 2.5px),
+    radial-gradient(circle at 0 50%, currentColor 0 1.6px, transparent 2.5px),
+    radial-gradient(circle at 15% 15%, currentColor 0 1.6px, transparent 2.5px),
+    radial-gradient(circle at 50% 50%, currentColor 0 2px, transparent 3px);
+  animation: mini-chess-firework-pop .95s ease-out var(--delay) both;
+}
+.mini-chess-firework--one { top: 34%; left: 17%; color: #eac16e; --delay: .12s; }
+.mini-chess-firework--two { right: 16%; bottom: 33%; color: #e7b5c0; --delay: .28s; }
 .mini-chess-finish p { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .mini-chess-replay { min-height: 42px; padding: 9px 18px; border: 1px solid var(--navy); background: var(--navy); color: var(--cream); font-size: 14px; cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
 .mini-chess-replay:hover, .mini-chess-replay:focus-visible { transform: translateY(-2px); border-color: var(--burgundy); background: var(--burgundy); }
 @keyframes mini-chess-finish-in {
   from { opacity: 0; transform: translateY(9px); }
   to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mini-chess-photo-reveal {
+  from { opacity: 0; transform: translate(-50%, -42%) scale(.92) rotate(-1deg); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+}
+@keyframes mini-chess-confetti-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(0); }
+  16% { opacity: .95; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.8) rotate(var(--turn)); }
+}
+@keyframes mini-chess-sparkle-pop {
+  0% { opacity: 0; transform: scale(.2) rotate(-35deg); }
+  42% { opacity: 1; transform: scale(1.15) rotate(8deg); }
+  100% { opacity: 0; transform: scale(.75) rotate(35deg); }
+}
+@keyframes mini-chess-firework-pop {
+  0% { opacity: 0; transform: scale(.25) rotate(-12deg); }
+  35% { opacity: .95; transform: scale(1) rotate(10deg); }
+  100% { opacity: 0; transform: scale(1.35) rotate(30deg); }
 }
 html[data-theme='dark'] .mini-chess-heading h1 { color: var(--cream); }
 html[data-theme='dark'] .mini-chess-heading h1 em { color: var(--rose); }
@@ -395,7 +473,8 @@ html[data-theme='dark'] .mini-chess-replay { border-color: var(--rose); backgrou
 }
 @media (prefers-reduced-motion: reduce) {
   .mini-chess-square, .mini-chess-panel, .mini-chess-progress-fill, .mini-chess-replay { transition: none; }
-  .mini-chess-finish { animation: none; }
+  .mini-chess-finish, .mini-chess-finish-photo { animation: none; }
+  .mini-chess-confetti-piece, .mini-chess-sparkle, .mini-chess-firework { opacity: 1; transform: none; animation: none; }
 }
 /* Projects use varied editorial compositions rather than a repeated card grid. */
 .projects-intro { padding-bottom: 100px; }
